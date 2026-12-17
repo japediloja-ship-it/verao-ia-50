@@ -3,7 +3,7 @@
    ============================================================ */
 window.CONFIG = {
   // Link do checkout criado na Cakto (Produtos > seu produto > Links de pagamento)
-  CAKTO_CHECKOUT_URL: "https://pay.cakto.com.br/e9s6b3p",
+  CAKTO_CHECKOUT_URL: "https://pay.cakto.com.br/e9s6b3p_1489669",
 
   // ID do Pixel da Meta (Gerenciador de Eventos). Deixe vazio para não carregar o Pixel.
   META_PIXEL_ID: "",
