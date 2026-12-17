@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3 prompts grátis de fotos de verão com IA</title>
+<meta name="description" content="Receba 3 prompts grátis para criar fotos suas de verão, Natal e Réveillon na praia usando IA.">
+<meta name="theme-color" content="#ff9a62">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;0,9..144,900;1,9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="urgency">🎄 Natal e 🎆 Réveillon chegando: gere sua foto de praia a tempo. Restam <span id="cd">--</span></div>
+<header class="hero" style="min-height:calc(100vh - 36px)">
+  <div class="hero-sun"></div>
+  <div class="wrap" style="max-width:560px">
+    <span class="eyebrow">Presente grátis</span>
+    <h1 style="font-size:clamp(34px,8.4vw,54px)">Ganhe <em>3 prompts grátis</em> para criar sua foto de verão com IA</h1>
+    <p class="sub">Coco gelado, Natal na praia e pôr do sol. Receba agora, cole na sua IA e poste ainda hoje.</p>
+
+    <form class="formcard" id="leadForm" novalidate>
+      <label for="nome">Seu primeiro nome</label>
+      <input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Camila" required>
+      <label for="whats">Seu WhatsApp (com DDD)</label>
+      <input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
+      <label for="email">E-mail <span style="font-weight:500;color:var(--mut)">(opcional)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com">
+      <label class="consent"><input type="checkbox" id="ok" required> <span>Concordo em receber os prompts e novidades do Verão IA 50 por WhatsApp e e-mail. Posso sair quando quiser. Veja a <a href="politica.html" target="_blank">Política de Privacidade</a>.</span></label>
+      <div class="err" id="err">Preencha seu nome, um WhatsApp válido e marque a caixinha para continuar.</div>
+      <button class="btn block pulse" type="submit" id="go"><span class="bl">Quero meus 3 prompts grátis<small>Liberação imediata na próxima tela</small></span></button>
+    </form>
+    <div class="trust"><span>🔒 Seus dados estão protegidos</span><span>🚫 Sem spam</span></div>
+  </div>
+</header>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var C = window.CONFIG, form = document.getElementById('leadForm'), err = document.getElementById('err');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = form.nome.value.trim(), whats = form.whats.value.replace(/\D/g,''), email = form.email.value.trim();
+    var okWhats = whats.length >= 10 && whats.length <= 13;
+    if(!nome || !okWhats || !form.ok.checked || (email && !/^\S+@\S+\.\S+$/.test(email))){ err.style.display='block'; return; }
+    err.style.display='none';
+    var btn = document.getElementById('go'); btn.disabled = true; btn.firstChild.textContent = 'Enviando...';
+    var data = Object.assign({ nome: nome, whatsapp: whats, email: email, consentimento: true, origem: 'captura', data: new Date().toISOString() }, getUtms());
+    try { localStorage.setItem('lead', JSON.stringify({nome:nome})); } catch(e){}
+    var eventId = 'lead_' + Date.now();
+    window.track && track('Lead', { content_name: 'Prompts gratis' });
+    var go = function(){ location.href = withUtms('obrigado.html?n=' + encodeURIComponent(nome)); };
+    if(C.LEAD_ENDPOINT){
+      var fs = /formsubmit\.co/.test(C.LEAD_ENDPOINT);
+      if (fs) { data._subject = 'Novo lead: Verão IA 50'; data._captcha = 'false'; data._template = 'table'; }
+      fetch(C.LEAD_ENDPOINT, fs
+        ? { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true }
+        : { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(data), keepalive:true }
+      ).catch(function(){}).finally(go);
+      setTimeout(go, 2500);
+    } else { go(); }
+  });
+})();
+</script>
+</body>
+</html>

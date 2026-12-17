@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seus 3 prompts grátis | Verão IA 50</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff9a62">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;0,9..144,900;1,9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" style="padding-bottom:30px">
+  <div class="hero-sun"></div>
+  <div class="narrow" style="position:relative;z-index:1;text-align:center">
+    <span class="eyebrow">Pronto! 🎉</span>
+    <h1 style="font-size:clamp(32px,7.6vw,50px);margin:16px 0 12px"><span id="nome"></span>seus 3 prompts <em>chegaram</em></h1>
+    <p class="sub" style="margin:0 auto">Anexe uma selfie nítida na sua IA de imagens, cole um prompt abaixo e veja a mágica. Onde aparecer <b>[ROUPA]</b>, troque pela roupa que quiser (ex.: biquíni verde, camisa de linho).</p>
+  </div>
+</header>
+
+<section style="padding-top:20px">
+  <div class="narrow" id="list"></div>
+  <div class="narrow center" style="margin-top:12px">
+    <div class="card" style="text-align:left"><h3>💡 Dica de ouro</h3><p>Foto de frente, boa luz, sem óculos escuros. Se o rosto sair diferente, gere de novo e peça “mantenha o rosto idêntico ao da foto anexada”.</p></div>
+  </div>
+</section>
+
+<section class="offer" style="padding:56px 0">
+  <div class="wrap center">
+    <span class="eyebrow">Gostou? Tem mais 47</span>
+    <h2>Surf, Réveillon de branco, Natal na praia e muito mais</h2>
+    <p class="sub" style="color:#b8dfe4">Assista ao vídeo de 2 minutos e veja tudo o que vem no pack completo.</p>
+    <p style="margin-top:26px"><a class="btn pulse" id="goOffer" href="index.html">Ver os 50 prompts por R$ <span data-price>9,90</span></a></p>
+    <p class="trust" style="color:#8fb4bb">🥥 Menos que um coco gelado · ↩️ 7 dias de garantia</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><p>Suporte: <span data-support></span></p><p><a href="politica.html">Política de Privacidade</a></p></div></footer>
+
+<script src="config.js"></script>
+<script src="prompts-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var n = new URLSearchParams(location.search).get('n');
+  if(n) document.getElementById('nome').textContent = n.split(' ')[0] + ', ';
+  document.getElementById('goOffer').href = withUtms('index.html');
+  window.trackCustom && trackCustom('FreePromptsViewed');
+  var html = '';
+  FREE_PROMPTS.forEach(function(p){
+    var id = 'p' + p.n;
+    html += '<div class="promptbox" style="margin-bottom:18px"><span class="tag">Nº ' + p.n + ' · ' + p.title + '</span>' +
+      '<div id="' + id + '">' + p.text.replace(/\[([^\]]+)\]/g,'<span class="var">[$1]</span>') + '</div>' +
+      '<button class="copy" data-copy="' + id + '">Copiar prompt</button></div>';
+  });
+  document.getElementById('list').innerHTML = html;
+})();
+</script>
+</body>
+</html>
