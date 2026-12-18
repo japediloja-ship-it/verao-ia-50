@@ -6,7 +6,7 @@ window.CONFIG = {
   CAKTO_CHECKOUT_URL: "https://pay.cakto.com.br/e9s6b3p_1489669",
 
   // ID do Pixel da Meta (Gerenciador de Eventos). Deixe vazio para não carregar o Pixel.
-  META_PIXEL_ID: "",
+  META_PIXEL_ID: "1740312667449856",
 
   // VSL: cole a URL de incorporação (iframe src) do YouTube/Vimeo/Vturb/Panda.
   // Ex. YouTube: "https://www.youtube.com/embed/SEU_ID?autoplay=1&rel=0"
