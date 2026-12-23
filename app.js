@@ -45,7 +45,7 @@
 
   // ---- Contador (prazo real, nunca reinicia) ----
   var bar = document.getElementById('urgency');
-  if (bar) {
+  if (bar && document.getElementById('cd')) {
     var end = new Date(C.DEADLINE).getTime();
     function tick() {
       var d = end - Date.now();
